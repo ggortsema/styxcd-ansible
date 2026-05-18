@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Ansible retry files
+*.retry
+
+# Vim swap files
+*.swp
+*.swo
+
+# IDEs
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Terraform artifacts if used inside repo
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Secrets / sensitive files
+*.pem
+*.key
+*.pub
+vault_pass.txt
+secrets.yml
+secrets.yaml
+
+# Ansible vault temp/decrypted files
+*.vault
