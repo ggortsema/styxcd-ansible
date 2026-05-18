@@ -1,0 +1,44 @@
+---
+- name: Update system packages
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+    update_cache: true
+
+- name: Install baseline packages
+  ansible.builtin.dnf:
+    name:
+      - git
+      - java-21-amazon-corretto-devel
+      - maven
+      - docker
+      - jq
+      - unzip
+    state: present
+
+- name: Start Docker service
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Add ec2-user to docker group
+  ansible.builtin.user:
+    name: ec2-user
+    groups: docker
+    append: true
+
+- name: Set Java 21 as default java
+  ansible.builtin.command:
+    cmd: alternatives --set java /usr/lib/jvm/java-21-amazon-corretto.x86_64/bin/java
+  changed_when: false
+
+- name: Configure JAVA_HOME for all users
+  ansible.builtin.copy:
+    dest: /etc/profile.d/java_home.sh
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      export JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto.x86_64
+      export PATH=$JAVA_HOME/bin:$PATH

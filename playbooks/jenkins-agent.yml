@@ -1,0 +1,8 @@
+---
+- name: Provision Jenkins agent
+  hosts: jenkins_agents
+  become: true
+
+  roles:
+    - common
+  
